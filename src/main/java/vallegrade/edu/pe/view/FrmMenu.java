@@ -7,7 +7,9 @@ import java.awt.geom.RoundRectangle2D;
 public class FrmMenu extends JFrame {
 
     public JButton btnProductos, btnClientes, btnSalir;
-    private JLabel lblTitulo;
+    private JLabel lblTitulo, lblUsuario;
+
+    private String nombreUsuario = "Usuario"; // ← Cambia esto al nombre real del login
 
     public FrmMenu() {
         setTitle("✨ Menú Principal - Sistema de Gestión ✨");
@@ -16,7 +18,7 @@ public class FrmMenu extends JFrame {
         setLocationRelativeTo(null);
         setResizable(false);
 
-        // Fondo con panel personalizado
+        // Fondo con gradiente azul
         JPanel panelFondo = new JPanel() {
             @Override
             protected void paintComponent(Graphics g) {
@@ -32,11 +34,23 @@ public class FrmMenu extends JFrame {
         panelFondo.setLayout(new BorderLayout(20, 20));
         panelFondo.setBorder(BorderFactory.createEmptyBorder(30, 50, 30, 50));
 
-        // ====== TÍTULO ======
+        // ====== CABECERA ======
+        JPanel panelCabecera = new JPanel(new BorderLayout());
+        panelCabecera.setOpaque(false);
+
         lblTitulo = new JLabel("Menú Principal", SwingConstants.CENTER);
         lblTitulo.setFont(new Font("Segoe UI Semibold", Font.BOLD, 30));
         lblTitulo.setForeground(Color.WHITE);
-        panelFondo.add(lblTitulo, BorderLayout.NORTH);
+
+        lblUsuario = new JLabel("👤 Bienvenido, " + nombreUsuario + " ");
+        lblUsuario.setFont(new Font("Segoe UI", Font.PLAIN, 16));
+        lblUsuario.setForeground(Color.WHITE);
+        lblUsuario.setHorizontalAlignment(SwingConstants.RIGHT);
+
+        panelCabecera.add(lblTitulo, BorderLayout.CENTER);
+        panelCabecera.add(lblUsuario, BorderLayout.EAST);
+
+        panelFondo.add(panelCabecera, BorderLayout.NORTH);
 
         // ====== PANEL DE BOTONES ======
         JPanel panelBotones = new JPanel();
